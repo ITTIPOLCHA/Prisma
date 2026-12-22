@@ -1,81 +1,46 @@
-# Prisma CLI Commands
+# Prisma Learning Exercise (hello-prisma)
 
-This document provides a quick reference to the Prisma Command Line Interface (CLI) commands necessary for managing and interacting with your Prisma setup.
+โปรเจกต์ฝึกใช้งาน Prisma ORM กับฐานข้อมูล SQLite สำหรับทำ CRUD พื้นฐาน (User, Post, Profile)
 
-## Installation
+## What it does
 
-# Install Prisma CLI
-npm install @prisma/cli --save-dev
+A small TypeScript script (`index.ts`) that uses Prisma Client to run CRUD
+operations against a SQLite database. Currently only `user.create` and
+`user.findMany` are active; create/update/delete examples for `Post` and
+`Profile` exist but are commented out (`index.ts`).
 
-# Install Prisma Client
-npm install @prisma/client
+## Tech stack
 
-# Initializing and Managing Prisma
-## Generate Prisma Client from your Prisma schema
-npx prisma generate
+- TypeScript (`tsconfig.json`, `package.json` devDependency `typescript`)
+- Prisma CLI + Prisma Client (`package.json` deps `prisma`, `@prisma/client`; `prisma/schema.prisma`)
+- SQLite datasource (`prisma/schema.prisma` → `provider = "sqlite"`, file `prisma/demo1.sqlite`)
+- ts-node for running the script (`package.json` devDependency `ts-node`)
+- Node.js types (`@types/node` in `package.json`)
 
-## Create a new migration based on schema changes
-npx prisma migrate dev --name your_migration_name
+## Features/skills demonstrated
 
-## Apply migrations to your database
-npx prisma migrate deploy
+- Prisma schema modeling with relations: `User` 1–1 `Profile`, `User` 1–many `Post` (`prisma/schema.prisma`)
+- A generated SQL migration for the above schema (`prisma/migrations/20231111170111_init/migration.sql`)
+- Basic Prisma Client `create` and `findMany` calls (`index.ts`)
+- Commented-out examples of `update`, `delete`, nested `create` (`index.ts`)
 
-## Launch Prisma Studio for database inspection and management
-npx prisma studio
+## Status
 
-# Run
-npx ts-node ./index.ts
+Learning/exercise. Evidence: package name is `hello-prisma` with no description/author
+(`package.json`), it ships a bundled SQLite demo database (`prisma/demo1.sqlite`),
+`index.ts` has most CRUD operations commented out as scratch examples, and there is
+no test suite (`package.json` test script just exits with an error) or CI config
+(no `.github/workflows` directory).
 
-## Prisma Client Capabilities
+## Authors
 
-### 1. CRUD Operations
-Prisma Client enables basic database operations: Create, Read, Update, Delete.
+- ITTIPOL_CHA <110074014+ITTIPOLCHA@users.noreply.github.com> (all 3 commits, per `git shortlog -sn --all`)
 
-#### Create
-- `create`: Create a new record in the database.
-- `createMany`: Create multiple records in a single operation.
+## How to run
 
-#### Read
-- `findUnique`: Find a unique record by a unique key.
-- `findFirst`: Find the first record that matches certain conditions.
-- `findMany`: Find multiple records that match certain conditions.
+(not verified — not executed in this review)
 
-#### Update
-- `update`: Update a record identified by a unique key.
-- `updateMany`: Update multiple records in a single operation.
-
-#### Delete
-- `delete`: Delete a record identified by a unique key.
-- `deleteMany`: Delete multiple records in a single operation.
-
-### 2. Managing Relations
-Handle relations or links between tables:
-
-- `connect`: Connect to an existing record.
-- `disconnect`: Disconnect from a record.
-- `create`: Create a new record along with a connection.
-- `connectOrCreate`: Connect to or create a new record if it does not exist.
-
-### 3. Fetching Related Records
-
-- `include`: Fetch data from related tables.
-- `select`: Select specific fields when fetching data.
-
-### 4. Search and Sort Options
-
-- `where`: Specify conditions for search queries.
-- `orderBy`: Sort data based on specified conditions.
-
-### 5. Transaction Management
-
-- `transaction`: Manage multiple operations in a single transaction.
-
-### 6. Raw Queries
-
-- `queryRaw`: Execute raw SQL commands.
-- `executeRaw`: Execute SQL commands that do not return data.
-
-### 7. Advanced Features
-
-- `aggregate`: Data aggregation operations, such as count, average, etc.
-- `groupBy`: Group data based on specific criteria.
+1. `npm install`
+2. `npx prisma generate`
+3. `npx prisma migrate dev --name init`
+4. `npx ts-node ./index.ts`
